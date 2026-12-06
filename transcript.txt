@@ -1,0 +1,15 @@
+Relate v1.5.0
+License: Apache 2.0 (binary)
+== loading world.cypher ==
+
+== query 1: the three-hop chain, per-hop provenance ==
+{"p.name":"printer:voron","r1.provenance":[32],"j.name":"job:freight-run-1","r2.provenance":[33],"i.name":"item:crate-aeolian-1","l.name":"location:depot-milazzo","r3.provenance":[35]}
+
+== query 2: as-of 2026-11-15 — November freight admitted, December excluded ==
+   (valid_from is an ISO-8601 UTC string in the export; string order is date order)
+{"j.name":"job:freight-run-1","r.valid_from":"2026-11-01T00:00:00+00:00","i.name":"item:crate-aeolian-1"}
+
+== query 3: refusals are records — the graph holds zero CAUSES edges ==
+(empty result above is the expected one: no CAUSES edge exists)
+
+== done — compare with transcript.txt ==
