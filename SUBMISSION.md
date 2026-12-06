@@ -65,4 +65,5 @@ expected output. No signup, no server, no account — Relate runs in process.
   committed fixture (documented in the repo).
 - Measured scale (spike, 2026-11-13): 77,590 observations → 74,607 nodes in
   8.5 s → 15 MB `.rl`, ~300 ms queries. This demo world: 32 nodes, 18 edges,
-  0 scope drops.
+  0 scope drops, 15 per-label uniqueness constraints (verified enforced by
+  Relate v1.5.0 — a duplicate identity is rejected, not silently merged).
