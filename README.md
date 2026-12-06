@@ -41,6 +41,12 @@ What you will see (also recorded in `transcript.txt`):
 - an as-of read that splits November from December freight;
 - zero CAUSES edges, with the refusal visible in the log.
 
+## Related
+
+- [physis-evidence](https://github.com/ilPez00/physis-evidence) — the
+  evidence log that never rewrites history: the append-only core these
+  world exports come from (Rust, Apache-2.0, 172 tests).
+
 ## How the graph was made (and why that matters)
 
 The upstream engine (Physis — private repository) observes a file tree,
