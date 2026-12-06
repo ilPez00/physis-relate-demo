@@ -1,0 +1,68 @@
+# Devpost submission — ready to paste
+
+Devpost project name: **Physis → Relate: the world model that cites its evidence**
+
+## Elevator pitch (short)
+
+Physis is an evidence engine: it observes a world (files, machines, feeds),
+records every fact as an append-only observation with provenance, and folds
+that log into a world model through an admission boundary that refuses what
+it cannot measure. `physis export-relate` projects that world into a Cypher
+25 script that Relate executes — so the graph that AI agents query carries
+its own evidence: who established each fact, when, and whether it is still
+valid.
+
+## What connects to what
+
+A synthetic, deterministic demo world: a depot, a fabrication printer, two
+freight runs, the cargo they require, and live-format hazard context
+(USGS earthquakes + Open-Meteo weather, pinned by sha256, replayed offline).
+
+- `printer -RUNS-> job -REQUIRES-> item <-STOCKED_AT- location` — a
+  three-hop cross-domain chain; every edge cites the observation seqs that
+  established it (`provenance`), carries `confidence`, and declared edges
+  carry `valid_from` / `valid_until`.
+- As-of reads: at 2026-11-15 the November freight run is admitted and the
+  December one excluded — temporality is data, not a disclaimer.
+- Zero `CAUSES` edges: the engine's admission boundary has no measured lane
+  for causation, so the declaration is refused **by name** and the refusal
+  is kept in the log. The graph cannot fabricate causation.
+- Every answer labels how far the world has moved since the export
+  (`exported_at_seq`, `stale_by_seqs`) — stale is stated, never silent.
+
+## Judges: clone, run, see the graph
+
+```sh
+git clone https://github.com/ilPez00/physis-relate-demo
+cd physis-relate-demo
+./run.sh
+```
+
+`run.sh` installs Relate if missing, loads `world.cypher`, and runs the
+three demo queries (three-hop chain with per-hop provenance, the as-of
+split, and the zero-CAUSES refusal check). `transcript.txt` records the
+expected output. No signup, no server, no account — Relate runs in process.
+
+## Links
+
+- Repo: https://github.com/ilPez00/physis-relate-demo (topic: `relate`)
+- Relate: https://relatedb.ai — physis writes the graph, Relate executes it.
+
+## Checklist mapping
+
+- [x] Project description: use case + what connects to what (above / README)
+- [x] Public GitHub repo with README (clone → run → graph, no questions)
+- [x] Repo tagged `relate` (+ `relatedb`, `relate-neo4j-hackathon`)
+- [ ] Images / demo video — needs the operator's browser (Relate WASM view
+      of `demo.rl` after `./run.sh`); record before 2026-12-11 18:00 PST.
+- [ ] Devpost form fields — paste the sections above.
+
+## Honest notes for the submission form
+
+- The upstream engine (Physis) is private; the entry ships the exported
+  graph + loader, which is the artifact judges need. The pipeline that
+  produced `world.cypher` is deterministic and re-runnable from the
+  committed fixture (documented in the repo).
+- Measured scale (spike, 2026-11-13): 77,590 observations → 74,607 nodes in
+  8.5 s → 15 MB `.rl`, ~300 ms queries. This demo world: 32 nodes, 18 edges,
+  0 scope drops.
