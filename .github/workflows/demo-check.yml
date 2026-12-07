@@ -1,0 +1,33 @@
+name: demo-check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Relate
+        run: |
+          curl -sSfL https://relatedb.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          relate --version
+
+      - name: Load the world and run the demo queries
+        run: ./run.sh
+
+      - name: Agent CLI checks
+        run: |
+          python3 ask.py stats | grep -q "nodes=32 edges=18 causes_edges=0"
+          python3 ask.py chain | grep -q "printer:voron"
+          python3 ask.py asof 2026-11-15 | grep -q "freight-run-1"
+          python3 ask.py causes | grep -q "CAUSES edges: 0"
+
+      - name: Mutation demo on a copy (MERGE, as-of, constraint)
+        run: ./mutate_demo.sh
+
+      - name: Regenerate the visual graph
+        run: python3 make_graph_html.py

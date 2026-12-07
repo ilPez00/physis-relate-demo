@@ -10,6 +10,9 @@ the graph can answer the question a plain tree import cannot:
 
 > **who established this fact, when, and is it still valid?**
 
+> Full story — inspiration, what it does, how it was built, challenges,
+> accomplishments, what's next: [STORY.md](STORY.md)
+
 ## What connects to what
 
 A synthetic, deterministic demo world (committed fixture — no real business
@@ -57,7 +60,11 @@ What you will see (also recorded in `transcript.txt`):
 `demo.rl` in the repo root — the committed persistent store. `./run.sh`
 recreates it from `world.cypher`; compare with `transcript.txt`.
 `graph.html` is a visual rendering of the same store (regenerate with
-`python3 make_graph_html.py`).
+`python3 make_graph_html.py`); click a node there to inspect its edges and
+provenance.
+
+Measured here (2026-12-07, Relate v1.5.0): individual demo queries answer
+in ~1–2 ms (`relate --timings`).
 
 ## Ask it like an agent
 
@@ -70,9 +77,28 @@ python3 ask.py explain "printer:voron"    # one node + its edges + evidence
 
 Or serve the same store read-only to a coding agent over HTTP/MCP:
 `relate serve --database demo.rl --http 8899 --read-only` (first start
-prints an auth token), or `--mcp stdio` for agent harnesses.
+prints an auth token), or `--mcp stdio`. Tested 2026-12-07: the MCP
+surface answers `initialize` and lists the read-only tools `read_cypher`
+and `get_schema`.
+
+Live-store behaviour on a copy — MERGE a new fact, watch the as-of window
+admit it late, and see a duplicate identity rejected:
+`./mutate_demo.sh` (the committed `demo.rl` is never touched).
 
 Demo video: `demo.mp4` (66 s, narrated) — also linked from the Devpost entry.
+
+## Why this is not just a graph import
+
+- **Refusals are data.** Most imports show what was loaded; this graph also
+  shows what was refused, by name, and why (zero `CAUSES` edges).
+- **Time is on the edges.** Validity windows make as-of answers a query,
+  not a disclaimer.
+- **Staleness is labelled.** A snapshot that hides its age is a liability;
+  every answer here carries `exported_at_seq`.
+- **Constraints bite at write time.** Duplicate identities are rejected by
+  Relate, not papered over at read time (`./mutate_demo.sh` proves it).
+- **Byte-for-byte rebuild.** The committed `world.cypher` regenerates the
+  identical store; CI (`demo-check`) runs exactly that on every push.
 
 ## Contest disclosures
 
