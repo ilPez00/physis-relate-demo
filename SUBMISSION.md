@@ -55,7 +55,7 @@ expected output. No signup, no server, no account — Relate runs in process.
 - [x] Project description: use case + what connects to what (above / README)
 - [x] Public GitHub repo with README (clone → run → graph, no questions)
 - [x] Repo tagged `relate` (+ `relatedb`, `relate-neo4j-hackathon`)
-- [x] Demo video: `demo.mp4` (66 s, narrated; slides show verbatim output of
+- [x] Demo video: `demo.mp4` (69 s, narrated; slides show verbatim output of
       `./run.sh` and the three queries) committed in the repo. Upload to a
       login-free link (e.g. unlisted YouTube) for the Devpost field.
 - [ ] Devpost form fields — paste the sections above; add the prior-work and

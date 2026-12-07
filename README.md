@@ -94,7 +94,7 @@ editable Cypher box. Serve locally with
 `python3 -m http.server --directory . 8000` and open `/docs/`, or use
 the live deployment: <https://ilpez00.github.io/physis-relate-demo/>
 
-Demo video: `demo.mp4` (66 s, narrated) — also linked from the Devpost entry.
+Demo video: `demo.mp4` (69 s, narrated) — also linked from the Devpost entry.
 
 ## Why this is not just a graph import
 
