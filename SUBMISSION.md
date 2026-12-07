@@ -63,6 +63,28 @@ expected output. No signup, no server, no account — Relate runs in process.
 - [ ] Images for the Devpost images field: `docs/graph.png` (interactive graph
       visual) and `docs/explorer.png` (live WASM explorer screenshot) in repo.
 
+
+## Engineering rigor (measured, public record)
+
+The engine behind the export is benchmarked, not asserted. The four-arm
+protocol (`github.com/ilPez00/physis-core`, `benchmark/PROTOCOL.md`) measures
+architecture-discovery question answering over the same repo and revision:
+
+- LLM agent loop: 2/2 full answers (~5–9 min, dozens of tool calls)
+- structural-graph arm: 1 full / 2 partial / 5 miss, never abstaining
+- **Physis pipeline: 4 full / 3 partial / 2 miss, 0 abstentions, ~43 s,
+  2 tool calls** (mxbai-embed-large, body-content world, weighted fusion,
+  semantic lead)
+- combined arm: inherits the structural arm's misses
+
+Five negative controls (questions about subsystems that do not exist,
+absence-proven before any run) all abstain after the absence lane — the
+pipeline refuses to guess about what it cannot see, and the one recorded
+failure mode (confident answers about absent subsystems) was measured,
+replicated independently, and fixed inside the contest period. Every claim
+above is scored by a mechanical scorer from raw run artifacts, with the
+ground truth pre-registered before any run.
+
 ## Honest notes for the submission form
 
 - The upstream engine (Physis) is private; the entry ships the exported
