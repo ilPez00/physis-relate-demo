@@ -31,3 +31,9 @@ jobs:
 
       - name: Regenerate the visual graph
         run: python3 make_graph_html.py
+
+      - name: Web explorer present (WASM, seeded by executeScript)
+        run: |
+          test -f docs/index.html
+          grep -q "@relate/relate-wasm@1.5.0" docs/index.html
+          grep -q "executeScript" docs/index.html

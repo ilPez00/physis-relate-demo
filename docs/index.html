@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physis → Relate — in-browser graph explorer</title>
+<style>
+  body { background:#0d1117; color:#c9d1d9; font-family:system-ui,sans-serif; margin:0; }
+  main { max-width:1100px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  .sub { color:#8b949e; margin:0 0 14px; line-height:1.5; }
+  .sub a { color:#58a6ff; }
+  #status { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:10px 14px; margin:12px 0; font-family:ui-monospace,monospace; font-size:13.5px; }
+  #status.err { border-color:#f85149; color:#ffa198; }
+  .presets { margin:14px 0 8px; }
+  button { background:#21262d; color:#c9d1d9; border:1px solid #30363d; border-radius:6px;
+           padding:7px 12px; margin:0 6px 8px 0; cursor:pointer; font-size:14px; }
+  button:hover { background:#30363d; border-color:#8b949e; }
+  button.primary { background:#1f6feb; border-color:#1f6feb; color:#fff; }
+  textarea { width:100%; box-sizing:border-box; background:#0d1117; color:#e6edf3;
+             border:1px solid #30363d; border-radius:8px; padding:12px; min-height:86px;
+             font-family:ui-monospace,monospace; font-size:13.5px; line-height:1.5; }
+  table { border-collapse:collapse; margin-top:16px; width:100%; font-size:13.5px; }
+  th, td { border:1px solid #30363d; padding:7px 10px; text-align:left; font-family:ui-monospace,monospace; }
+  th { background:#161b22; color:#58a6ff; }
+  td { color:#e6edf3; word-break:break-word; }
+  .errbox { background:#2d1215; border:1px solid #f85149; color:#ffa198; border-radius:8px; padding:12px 14px; margin-top:16px; font-family:ui-monospace,monospace; font-size:13px; white-space:pre-wrap; }
+  .hint { color:#8b949e; font-size:13px; margin-top:10px; }
+  code { color:#79c0ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Physis → Relate: in-browser graph explorer</h1>
+  <p class="sub">The same provenance-carrying world graph from the
+  <a href="https://github.com/ilPez00/physis-relate-demo">repo</a>, running entirely in your tab: Relate v1.5.0 compiled to
+  WebAssembly (loaded from jsDelivr), seeded with this repo's
+  <code>world.cypher</code> via <code>executeScript</code>. Nothing installed,
+  nothing uploaded — the database lives in this page. Physis writes the graph;
+  Relate executes it.</p>
+
+  <div id="status">booting…</div>
+
+  <div class="presets" id="presets"></div>
+  <textarea id="q" spellcheck="false"></textarea>
+  <div style="margin-top:10px">
+    <button id="run" class="primary">Run Cypher (Ctrl+Enter)</button>
+    <span class="hint">Edit the query and run it — try a duplicate
+    <code>CREATE (:JOB {name:'job:freight-run-1'})</code> to watch the
+    uniqueness constraint refuse it.</span>
+  </div>
+  <div id="out"></div>
+</main>
+
+<script type="text/plain" id="seed-fallback">// physis export-relate — the world model as Cypher 25
+// physis writes the graph; `relate query --database <out.rl>` with this
+// file on stdin executes it. Deterministic: same world snapshot, same
+// script. Every node carries its evidence (seq span); entities that
+// more than one source collapsed into carry merged: true — the merge
+// is visible, never hidden. Edge valid_from is when the triple was
+         // first observed; absent temporal props mean no recorded bound.
+// summary: 32 nodes, 18 edges, 0 edges dropped by scope, 0 entities out of scope, revision 4b2e904e49c176ef
+
+CREATE CONSTRAINT physis_identity_0_ADAPTER FOR (n:ADAPTER) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_1_ASSET FOR (n:ASSET) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_2_BRANCH FOR (n:BRANCH) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_3_DIR FOR (n:DIR) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_4_DOCUMENT FOR (n:DOCUMENT) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_5_EXT FOR (n:EXT) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_6_FILE FOR (n:FILE) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_7_GEO FOR (n:GEO) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_8_ITEM FOR (n:ITEM) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_9_JOB FOR (n:JOB) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_10_LOCATION FOR (n:LOCATION) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_11_PLACE FOR (n:PLACE) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_12_PRINTER FOR (n:PRINTER) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_13_SYMBOL FOR (n:SYMBOL) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT physis_identity_14_TEST FOR (n:TEST) REQUIRE n.name IS UNIQUE;
+CREATE (:ADAPTER {name: 'adapter:hermes', label: 'hermes', evidence_seqs: 1, seq_first: 25, seq_last: 25});
+CREATE (:ADAPTER {name: 'adapter:jev-review', label: 'jev-review', evidence_seqs: 1, seq_first: 24, seq_last: 24});
+CREATE (:ADAPTER {name: 'adapter:opencode', label: 'opencode', evidence_seqs: 1, seq_first: 26, seq_last: 26});
+CREATE (:ASSET {name: 'asset:depot-milazzo', label: 'depot-milazzo', evidence_seqs: 1, seq_first: 37, seq_last: 37});
+CREATE (:BRANCH {name: 'branch:master', label: 'master', evidence_seqs: 1, seq_first: 22, seq_last: 22});
+CREATE (:DIR {name: 'dir:src', label: 'src', evidence_seqs: 1, seq_first: 0, seq_last: 0});
+CREATE (:DOCUMENT {name: 'document:README.md::3', label: 'A content-shape fixture for the M1 Relate entry: one depot, one fabrication printer, two freight runs and the cargo they require. Nothing here is real business data.', evidence_seqs: 1, seq_first: 20, seq_last: 20});
+CREATE (:DOCUMENT {name: 'document:README.md::7', label: 'The depot at Milazzo stocks crate-aeolian-1. The voron printer runs the fabrication job for freight-run-1; freight-run-2 is the December window. The relations themselves are declared through `physis declare` in the demo script — prose does not derive them, and this fixture does not pretend it does.', evidence_seqs: 1, seq_first: 21, seq_last: 21});
+CREATE (:DOCUMENT {name: 'document:README.md::h1', label: 'Tyrrhenian freight — depot operations sketch', evidence_seqs: 1, seq_first: 19, seq_last: 19});
+CREATE (:DOCUMENT {name: 'document:depot.md::3', label: 'The depot receives fabricated cargo from the print farm and stages it for the freight runs. crate-aeolian-1 is the current lot; crate-aeolian-2 is scheduled for the December window.', evidence_seqs: 1, seq_first: 16, seq_last: 16});
+CREATE (:DOCUMENT {name: 'document:depot.md::7', label: 'Hazard context for the depot comes from the live-format USGS and open-meteo feeds replayed in the demo (pinned payloads, no network at record time). The fold admits no causation from hazard to operation: CAUSES has no measured lane, and the refusal is a named contradiction, not a silence.', evidence_seqs: 1, seq_first: 17, seq_last: 17});
+CREATE (:DOCUMENT {name: 'document:depot.md::h1', label: 'Depot Milazzo', evidence_seqs: 1, seq_first: 15, seq_last: 15});
+CREATE (:DOCUMENT {name: 'document:src/freight.rs::1', label: 'Freight planning for the depot sketch.', evidence_seqs: 1, seq_first: 13, seq_last: 13});
+CREATE (:EXT {name: 'ext:open-meteo:weather:38.2200,15.2400', label: '38.2200,15.2400', evidence_seqs: 1, seq_first: 31, seq_last: 31});
+CREATE (:FILE {name: 'file:README.md', label: 'README.md', evidence_seqs: 4, seq_first: 18, seq_last: 21});
+CREATE (:FILE {name: 'file:depot.md', label: 'depot.md', evidence_seqs: 4, seq_first: 14, seq_last: 17});
+CREATE (:FILE {name: 'file:src/freight.rs', label: 'src/freight.rs', evidence_seqs: 5, seq_first: 5, seq_last: 13});
+CREATE (:FILE {name: 'file:src/main.rs', label: 'src/main.rs', evidence_seqs: 3, seq_first: 1, seq_last: 3});
+CREATE (:GEO {name: 'geo:usgs:quakes:usgs:us7000txgq', label: 'M4.6 54 km WNW of Malfa, Italy', evidence_seqs: 2, seq_first: 30, seq_last: 38});
+CREATE (:GEO {name: 'geo:usgs:quakes:usgs:us7000tyrc', label: 'M4.2 58 km WNW of Malfa, Italy', evidence_seqs: 1, seq_first: 29, seq_last: 29});
+CREATE (:ITEM {name: 'item:crate-aeolian-1', label: 'crate-aeolian-1', evidence_seqs: 3, seq_first: 33, seq_last: 35});
+CREATE (:ITEM {name: 'item:crate-aeolian-2', label: 'crate-aeolian-2', evidence_seqs: 1, seq_first: 36, seq_last: 36});
+CREATE (:JOB {name: 'job:freight-run-1', label: 'freight-run-1', evidence_seqs: 3, seq_first: 32, seq_last: 38});
+CREATE (:JOB {name: 'job:freight-run-2', label: 'freight-run-2', evidence_seqs: 1, seq_first: 36, seq_last: 36});
+CREATE (:LOCATION {name: 'location:depot-milazzo', label: 'depot-milazzo', evidence_seqs: 2, seq_first: 34, seq_last: 35});
+CREATE (:PLACE {name: 'place:milazzo', label: 'milazzo', evidence_seqs: 1, seq_first: 37, seq_last: 37});
+CREATE (:PRINTER {name: 'printer:voron', label: 'voron', evidence_seqs: 1, seq_first: 32, seq_last: 32});
+CREATE (:SYMBOL {name: 'symbol:src/freight.rs::plan', label: 'fn plan', evidence_seqs: 1, seq_first: 6, seq_last: 6});
+CREATE (:SYMBOL {name: 'symbol:src/freight.rs::plan_names_the_item', label: 'test plan_names_the_item', evidence_seqs: 5, seq_first: 7, seq_last: 11});
+CREATE (:SYMBOL {name: 'symbol:src/main.rs::freight', label: 'mod freight', evidence_seqs: 1, seq_first: 2, seq_last: 2});
+CREATE (:SYMBOL {name: 'symbol:src/main.rs::main', label: 'fn main', evidence_seqs: 1, seq_first: 3, seq_last: 3});
+CREATE (:TEST {name: 'test:src/freight.rs::plan_names_the_item', label: 'src/freight.rs::plan_names_the_item', evidence_seqs: 1, seq_first: 7, seq_last: 7});
+MATCH (a:FILE {name: 'file:src/main.rs'}), (b:SYMBOL {name: 'symbol:src/main.rs::freight'}) CREATE (a)-[:DEFINES {confidence: 1, provenance: [2], valid_from: '2026-12-06T11:38:24.312972251+00:00'}]->(b);
+MATCH (a:FILE {name: 'file:src/main.rs'}), (b:SYMBOL {name: 'symbol:src/main.rs::main'}) CREATE (a)-[:DEFINES {confidence: 1, provenance: [3], valid_from: '2026-12-06T11:38:24.312973804+00:00'}]->(b);
+MATCH (a:FILE {name: 'file:src/freight.rs'}), (b:SYMBOL {name: 'symbol:src/freight.rs::plan'}) CREATE (a)-[:DEFINES {confidence: 1, provenance: [6], valid_from: '2026-12-06T11:38:24.313198025+00:00'}]->(b);
+MATCH (a:FILE {name: 'file:src/freight.rs'}), (b:SYMBOL {name: 'symbol:src/freight.rs::plan_names_the_item'}) CREATE (a)-[:DEFINES {confidence: 1, provenance: [7, 8], valid_from: '2026-12-06T11:38:24.313199568+00:00'}]->(b);
+MATCH (a:TEST {name: 'test:src/freight.rs::plan_names_the_item'}), (b:FILE {name: 'file:src/freight.rs'}) CREATE (a)-[:DERIVED_FROM {confidence: 1, provenance: [7], valid_from: '2026-12-06T11:38:24.313199568+00:00'}]->(b);
+MATCH (a:FILE {name: 'file:src/freight.rs'}), (b:DOCUMENT {name: 'document:src/freight.rs::1'}) CREATE (a)-[:DEFINES {confidence: 1, provenance: [13], valid_from: '2026-12-06T11:38:24.313266745+00:00'}]->(b);
+MATCH (a:FILE {name: 'file:depot.md'}), (b:DOCUMENT {name: 'document:depot.md::h1'}) CREATE (a)-[:DEFINES {confidence: 1, provenance: [15], valid_from: '2026-12-06T11:38:24.313332929+00:00'}]->(b);
+MATCH (a:FILE {name: 'file:depot.md'}), (b:DOCUMENT {name: 'document:depot.md::3'}) CREATE (a)-[:DEFINES {confidence: 1, provenance: [16], valid_from: '2026-12-06T11:38:24.313333520+00:00'}]->(b);
+MATCH (a:FILE {name: 'file:depot.md'}), (b:DOCUMENT {name: 'document:depot.md::7'}) CREATE (a)-[:DEFINES {confidence: 1, provenance: [17], valid_from: '2026-12-06T11:38:24.313333951+00:00'}]->(b);
+MATCH (a:FILE {name: 'file:README.md'}), (b:DOCUMENT {name: 'document:README.md::h1'}) CREATE (a)-[:DEFINES {confidence: 1, provenance: [19], valid_from: '2026-12-06T11:38:24.313376491+00:00'}]->(b);
+MATCH (a:FILE {name: 'file:README.md'}), (b:DOCUMENT {name: 'document:README.md::3'}) CREATE (a)-[:DEFINES {confidence: 1, provenance: [20], valid_from: '2026-12-06T11:38:24.313377132+00:00'}]->(b);
+MATCH (a:FILE {name: 'file:README.md'}), (b:DOCUMENT {name: 'document:README.md::7'}) CREATE (a)-[:DEFINES {confidence: 1, provenance: [21], valid_from: '2026-12-06T11:38:24.313377713+00:00'}]->(b);
+MATCH (a:PRINTER {name: 'printer:voron'}), (b:JOB {name: 'job:freight-run-1'}) CREATE (a)-[:RUNS {confidence: 1, provenance: [32], valid_from: '2026-12-06T11:38:25.584388539+00:00'}]->(b);
+MATCH (a:JOB {name: 'job:freight-run-1'}), (b:ITEM {name: 'item:crate-aeolian-1'}) CREATE (a)-[:REQUIRES {confidence: 1, provenance: [33], valid_from: '2026-11-01T00:00:00+00:00'}]->(b);
+MATCH (a:ITEM {name: 'item:crate-aeolian-1'}), (b:LOCATION {name: 'location:depot-milazzo'}) CREATE (a)-[:MOVED_TO {confidence: 1, provenance: [34], valid_from: '2026-12-06T11:38:25.654453815+00:00'}]->(b);
+MATCH (a:LOCATION {name: 'location:depot-milazzo'}), (b:ITEM {name: 'item:crate-aeolian-1'}) CREATE (a)-[:STOCKED_AT {confidence: 1, provenance: [35], valid_from: '2026-12-06T11:38:25.690267024+00:00'}]->(b);
+MATCH (a:JOB {name: 'job:freight-run-2'}), (b:ITEM {name: 'item:crate-aeolian-2'}) CREATE (a)-[:REQUIRES {confidence: 1, provenance: [36], valid_from: '2026-12-01T00:00:00+00:00'}]->(b);
+MATCH (a:SYMBOL {name: 'symbol:src/freight.rs::plan_names_the_item'}), (b:SYMBOL {name: 'symbol:src/freight.rs::plan'}) CREATE (a)-[:CALLS {confidence: 1, provenance: [10, 11], valid_from: '2026-12-06T11:38:24.313258639+00:00'}]->(b);
+</script>
+<script type="module">
+import init, { RelateDb } from "https://cdn.jsdelivr.net/npm/@relate/relate-wasm@1.5.0/relate.js";
+const WASM_URL = "https://cdn.jsdelivr.net/npm/@relate/relate-wasm@1.5.0/relate_bg.wasm";
+const statusEl = document.getElementById('status');
+const outEl = document.getElementById('out');
+const qEl = document.getElementById('q');
+let db = null;
+
+const PRESETS = [
+  ["Three-hop chain + provenance",
+   "MATCH (p)-[r1:RUNS]->(j)-[r2:REQUIRES]->(i)<-[r3:STOCKED_AT]-(l) RETURN p.name AS printer, r1.provenance AS r1_prov, j.name AS job, r2.provenance AS r2_prov, i.name AS item, l.name AS location, r3.provenance AS r3_prov"],
+  ["As-of 2026-11-15 (temporal admission)",
+   "MATCH (j)-[r:REQUIRES]->(i) WHERE r.valid_from IS NULL OR r.valid_from <= '2026-11-15T00:00:00+00:00' RETURN j.name AS job, r.valid_from AS valid_from, i.name AS item ORDER BY job"],
+  ["Zero CAUSES (the refusal check)",
+   "MATCH ()-[r:CAUSES]->() RETURN count(r) AS causes_edges"],
+  ["Graph census",
+   "MATCH (n) RETURN labels(n) AS labels, count(n) AS nodes ORDER BY labels[0]"],
+];
+
+function setStatus(msg, isErr=false){
+  statusEl.textContent = msg;
+  statusEl.classList.toggle('err', isErr);
+}
+function fmt(v){
+  if (v === null || v === undefined) return '';
+  if (Array.isArray(v)) return '[' + v.map(fmt).join(', ') + ']';
+  if (typeof v === 'object') return JSON.stringify(v);
+  return String(v);
+}
+function render(env){
+  outEl.innerHTML = '';
+  if (env.error){
+    const d = document.createElement('div');
+    d.className = 'errbox';
+    d.textContent = 'error: ' + (env.error.message || JSON.stringify(env.error));
+    outEl.appendChild(d);
+    return;
+  }
+  const cols = env.columns || [];
+  const rows = env.rows || [];
+  if (!rows.length){
+    const d = document.createElement('div');
+    d.className = 'errbox'; d.style.borderColor = '#30363d'; d.style.color = '#8b949e'; d.style.background = '#161b22';
+    d.textContent = '(0 rows) — empty is an answer too: the graph holds no such pattern.';
+    outEl.appendChild(d);
+    return;
+  }
+  const t = document.createElement('table');
+  const head = document.createElement('tr');
+  cols.forEach(c => { const th = document.createElement('th'); th.textContent = c; head.appendChild(th); });
+  t.appendChild(head);
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    cols.forEach(c => { const td = document.createElement('td'); td.textContent = fmt(r[c]); tr.appendChild(td); });
+    t.appendChild(tr);
+  });
+  outEl.appendChild(t);
+}
+function runQuery(cypher){
+  try { render(JSON.parse(db.execute(cypher, null))); }
+  catch(e){
+    outEl.innerHTML = '';
+    const d = document.createElement('div');
+    d.className = 'errbox'; d.textContent = 'error: ' + e.message;
+    outEl.appendChild(d);
+  }
+}
+PRESETS.forEach(([label, cypher], i) => {
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.addEventListener('click', () => { qEl.value = cypher; runQuery(cypher); });
+  document.getElementById('presets').appendChild(b);
+  if (i === 0) qEl.value = cypher;
+});
+document.getElementById('run').addEventListener('click', () => runQuery(qEl.value));
+qEl.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'Enter') runQuery(qEl.value); });
+
+async function boot(){
+  try {
+    setStatus('loading Relate WASM v1.5.0 (jsDelivr)…');
+    await init(WASM_URL);
+    db = new RelateDb();
+    let seed = null;
+    for (const p of ['world.cypher', '../world.cypher']) {
+      try { const r = await fetch(p); if (r.ok) { seed = await r.text(); break; } } catch(e) {}
+    }
+    if (!seed) seed = document.getElementById('seed-fallback').textContent;
+    setStatus('seeding world.cypher via executeScript…');
+    const envs = db.executeScript(seed, null).map(s => JSON.parse(s));
+    const bad = envs.find(e => e.error);
+    if (bad) throw new Error('seed failed: ' + JSON.stringify(bad.error));
+    const nEnv = JSON.parse(db.execute('MATCH (n) RETURN count(n) AS n', null));
+    const eEnv = JSON.parse(db.execute('MATCH ()-[r]->() RETURN count(r) AS n', null));
+    const nodes = nEnv.rows && nEnv.rows[0] ? nEnv.rows[0].n : '?';
+    const edges = eEnv.rows && eEnv.rows[0] ? eEnv.rows[0].n : '?';
+    setStatus('ready — ' + nodes + ' nodes · ' + edges + ' edges · ' + envs.length +
+              ' seed statements executed · Relate v1.5.0 WASM, in your tab, nothing installed');
+    runQuery(PRESETS[0][1]);
+  } catch(e) {
+    setStatus('boot error: ' + e.message + ' — the CLI path (./run.sh) needs no browser and no network.', true);
+  }
+}
+boot();
+</script>
+</body>
+</html>

@@ -87,6 +87,13 @@ Live-store behaviour on a copy — MERGE a new fact, watch the as-of window
 admit it late, and see a duplicate identity rejected:
 `./mutate_demo.sh` (the committed `demo.rl` is never touched).
 
+In your browser, no install: [`docs/index.html`](docs/index.html) loads
+Relate v1.5.0 as WebAssembly (from jsDelivr), seeds an in-memory database
+with `world.cypher`, and runs the demo queries — preset buttons plus an
+editable Cypher box. Serve locally with
+`python3 -m http.server --directory . 8000` and open `/docs/`, or use
+the GitHub Pages deployment of this repo.
+
 Demo video: `demo.mp4` (66 s, narrated) — also linked from the Devpost entry.
 
 ## Why this is not just a graph import
