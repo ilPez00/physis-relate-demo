@@ -1,5 +1,7 @@
 # The world changes. Physis knows why. — a provenance-carrying graph, queryable in Cypher
 
+[![demo-check](https://github.com/ilPez00/physis-relate-demo/actions/workflows/demo-check.yml/badge.svg)](https://github.com/ilPez00/physis-relate-demo/actions/workflows/demo-check.yml)
+
 This repository is the entry for the **Relate by Neo4j Hackathon** ("Context,
 connected", deadline 2026-12-11 18:00 PST).
 
