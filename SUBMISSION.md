@@ -46,6 +46,8 @@ expected output. No signup, no server, no account — Relate runs in process.
 ## Links
 
 - Repo: https://github.com/ilPez00/physis-relate-demo (topic: `relate`)
+- Live browser explorer (Relate WASM, no install):
+  https://ilpez00.github.io/physis-relate-demo/
 - Relate: https://relatedb.ai — physis writes the graph, Relate executes it.
 
 ## Checklist mapping

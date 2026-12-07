@@ -92,7 +92,7 @@ Relate v1.5.0 as WebAssembly (from jsDelivr), seeds an in-memory database
 with `world.cypher`, and runs the demo queries — preset buttons plus an
 editable Cypher box. Serve locally with
 `python3 -m http.server --directory . 8000` and open `/docs/`, or use
-the GitHub Pages deployment of this repo.
+the live deployment: <https://ilpez00.github.io/physis-relate-demo/>
 
 Demo video: `demo.mp4` (66 s, narrated) — also linked from the Devpost entry.
 
