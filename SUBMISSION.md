@@ -60,6 +60,8 @@ expected output. No signup, no server, no account — Relate runs in process.
       login-free link (e.g. unlisted YouTube) for the Devpost field.
 - [ ] Devpost form fields — paste the sections above; add the prior-work and
       AI-use disclosure lines (below). Final submit click is the operator's.
+- [ ] Images for the Devpost images field: `docs/graph.png` (interactive graph
+      visual) and `docs/explorer.png` (live WASM explorer screenshot) in repo.
 
 ## Honest notes for the submission form
 
