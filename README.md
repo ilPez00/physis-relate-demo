@@ -41,6 +41,50 @@ What you will see (also recorded in `transcript.txt`):
 - an as-of read that splits November from December freight;
 - zero CAUSES edges, with the refusal visible in the log.
 
+## How it uses Relate
+
+- Mode: **single file** — `demo.rl` (a Relate `.rl` store committed in this
+  repo); `world.cypher` is the source script `./run.sh` loads to rebuild it.
+- Why this mode: one file travels with the repo — judges clone, run, and
+  inspect the exact graph with no server, signup, or account. In-memory
+  would vanish at exit; a directory adds moving parts for zero gain here.
+- What the graph models: entities observed by Physis (files, symbols,
+  assets, jobs, places, external hazard feeds) and typed relations between
+  them; every node and edge carries the observation seqs that established it.
+
+## Where the data lives
+
+`demo.rl` in the repo root — the committed persistent store. `./run.sh`
+recreates it from `world.cypher`; compare with `transcript.txt`.
+`graph.html` is a visual rendering of the same store (regenerate with
+`python3 make_graph_html.py`).
+
+## Ask it like an agent
+
+```sh
+python3 ask.py stats                      # 32 nodes · 18 edges · 0 CAUSES
+python3 ask.py chain                      # 3-hop chain with per-hop provenance
+python3 ask.py asof 2026-11-15            # temporal read
+python3 ask.py explain "printer:voron"    # one node + its edges + evidence
+```
+
+Or serve the same store read-only to a coding agent over HTTP/MCP:
+`relate serve --database demo.rl --http 8899 --read-only` (first start
+prints an auth token), or `--mcp stdio` for agent harnesses.
+
+Demo video: `demo.mp4` (66 s, narrated) — also linked from the Devpost entry.
+
+## Contest disclosures
+
+- **Prior work:** builds on the author's pre-existing Physis engine
+  (private). All Relate work submitted here — the `export-relate` emitter,
+  the Relate query bridge, this demo fixture and repo — was created during
+  the contest period (from 2026-11-14). Only that work is entered for judging.
+- **AI use:** developed with AI coding assistants under the author's
+  direction; every command in this repo was run and verified by the author
+  (see `transcript.txt`). No LLM is in the runtime path of the demo.
+- **License:** Apache-2.0 (see `LICENSE`). Relate itself is Apache-2.0 (Neo4j).
+
 ## Related
 
 - [physis-evidence](https://github.com/ilPez00/physis-evidence) — the

@@ -53,9 +53,11 @@ expected output. No signup, no server, no account — Relate runs in process.
 - [x] Project description: use case + what connects to what (above / README)
 - [x] Public GitHub repo with README (clone → run → graph, no questions)
 - [x] Repo tagged `relate` (+ `relatedb`, `relate-neo4j-hackathon`)
-- [ ] Images / demo video — needs the operator's browser (Relate WASM view
-      of `demo.rl` after `./run.sh`); record before 2026-12-11 18:00 PST.
-- [ ] Devpost form fields — paste the sections above.
+- [x] Demo video: `demo.mp4` (66 s, narrated; slides show verbatim output of
+      `./run.sh` and the three queries) committed in the repo. Upload to a
+      login-free link (e.g. unlisted YouTube) for the Devpost field.
+- [ ] Devpost form fields — paste the sections above; add the prior-work and
+      AI-use disclosure lines (below). Final submit click is the operator's.
 
 ## Honest notes for the submission form
 
@@ -63,6 +65,13 @@ expected output. No signup, no server, no account — Relate runs in process.
   graph + loader, which is the artifact judges need. The pipeline that
   produced `world.cypher` is deterministic and re-runnable from the
   committed fixture (documented in the repo).
+- Prior work (paste into form): "Builds on the author's pre-existing Physis
+  engine (private). All Relate work — export-relate emitter, Relate query
+  bridge (2026-11-14), demo fixture, entry repo (2026-12-06) — was created
+  during the contest period; only that work is submitted for judging."
+- AI use (paste into form): "Developed with AI coding assistants under the
+  author's direction; all output verified by running it (transcript.txt).
+  No LLM in the demo's runtime path."
 - Measured scale (spike, 2026-11-13): 77,590 observations → 74,607 nodes in
   8.5 s → 15 MB `.rl`, ~300 ms queries. This demo world: 32 nodes, 18 edges,
   0 scope drops, 15 per-label uniqueness constraints (verified enforced by
