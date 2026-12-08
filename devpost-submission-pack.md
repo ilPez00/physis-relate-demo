@@ -15,6 +15,13 @@ graph cannot fabricate causation.
    "What connects to what", "Judges: clone, run, see the graph",
    "Engineering rigor (measured, public record)")
 
+   Note 2026-12-08: the rigor section now ends with the live-world
+   demo receipt (v3) — ingest receipts for live USGS/ECB feeds, a
+   kind-scoped natural-language quake question answered from the
+   ingested world, a projection labelled "PREDICTED, unverified", and
+   the abstention on a missing prop. Regenerate the paste if you
+   copied it before this date.
+
 ## GitHub repo link
 https://github.com/ilPezz00/physis-relate-demo
 (NB: verify the exact case — ilPez00 — before pasting; the link below
