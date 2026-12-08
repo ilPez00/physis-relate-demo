@@ -87,6 +87,20 @@ replicated independently, and fixed inside the contest period. Every claim
 above is scored by a mechanical scorer from raw run artifacts, with the
 ground truth pre-registered before any run.
 
+The same engine ingests live public feeds with honest receipts — the
+demo run of 2026-12-08 (receipt: `physis-evidence/benchmark/launch/
+world-demo-receipt3.txt`) ingested USGS earthquakes and ECB exchange
+rates while two other feeds were down; the degraded run prints the
+down source and completes with what was actually measured. Over that
+world: a natural-language question answers from the ingested data
+("which earthquakes were recorded near california" with a geo scope
+returns live USGS quakes), a steady-state projection is emitted with
+its epistemic label ("held steady over 24h — PREDICTED, unverified"),
+and a projection over a property no observation carries abstains
+instead of guessing. Three retrieval bugs found by that run were each
+fixed with a measured test inside the same day (PRs #598, #600, #603
+on the engine record).
+
 ## Honest notes for the submission form
 
 - The upstream engine (Physis) is private; the entry ships the exported
