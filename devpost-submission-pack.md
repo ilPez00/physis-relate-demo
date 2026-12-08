@@ -52,8 +52,11 @@ the contest period; only that work is submitted for judging.
 Yes — Apache 2.0 (LICENSE in the repo).
 
 ## Pre-submit checklist (operator)
-- [ ] repo link resolves logged-out (test in a private window)
-- [ ] live explorer loads: https://ilpez00.github.io/physis-relate-demo/
+- [x] repo link resolves logged-out — verified 2026-12-08 (HTTP 200)
+- [x] live explorer loads: https://ilpez00.github.io/physis-relate-demo/ (HTTP 200)
+- [x] name 56/300 chars, pitch 172/200 chars, all three pasted
+      SUBMISSION.md sections present, both images resolve on the public
+      repo, demo.mp4 committed (1.3 MB) — mechanically verified 2026-12-08
 - [ ] demo.mp4 uploaded to unlisted YouTube; link plays logged-out
 - [ ] the three images upload and render on the Devpost preview
 - [ ] submit
