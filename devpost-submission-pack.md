@@ -21,6 +21,11 @@ graph cannot fabricate causation.
    ingested world, a projection labelled "PREDICTED, unverified", and
    the abstention on a missing prop. Regenerate the paste if you
    copied it before this date.
+   Note 2026-12-08 (judge's pass): the protocol link now points at
+   physis-evidence (physis-core's benchmark path 404s — the core repo
+   is marked superseded), and the three retrieval fixes are cited via
+   the public receipts, not private PR numbers a judge cannot open.
+   Regenerate the paste again if you copied before this pass.
 
 ## GitHub repo link
 https://github.com/ilPezz00/physis-relate-demo

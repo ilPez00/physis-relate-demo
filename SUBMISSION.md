@@ -69,7 +69,8 @@ expected output. No signup, no server, no account — Relate runs in process.
 ## Engineering rigor (measured, public record)
 
 The engine behind the export is benchmarked, not asserted. The four-arm
-protocol (`github.com/ilPez00/physis-core`, `benchmark/PROTOCOL.md`) measures
+protocol ([physis-evidence](https://github.com/ilPez00/physis-evidence),
+`benchmark/PROTOCOL.md`) measures
 architecture-discovery question answering over the same repo and revision:
 
 - LLM agent loop: 2/2 full answers (~5–9 min, dozens of tool calls)
@@ -98,8 +99,9 @@ returns live USGS quakes), a steady-state projection is emitted with
 its epistemic label ("held steady over 24h — PREDICTED, unverified"),
 and a projection over a property no observation carries abstains
 instead of guessing. Three retrieval bugs found by that run were each
-fixed with a measured test inside the same day (PRs #598, #600, #603
-on the engine record).
+fixed with a measured test inside the same day; the receipts (v3–v5)
+and the fixed search behavior are part of this submission's public
+record in physis-evidence.
 
 ## Honest notes for the submission form
 
