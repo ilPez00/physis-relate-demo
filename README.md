@@ -23,13 +23,14 @@ the graph can answer the question a plain tree import cannot:
   no account.
 - **Relate mode: single file.** The persistent store is committed at the
   repo root — [`demo.rl`](demo.rl) (73 KB) — and `world.cypher` is the
-  source script that rebuilds it byte-for-byte. Why this mode fits:
+  source script that rebuilds it: the rebuilt store answers byte-identical
+  queries, which CI checks on every push. Why this mode fits:
   [How it uses Relate](#how-it-uses-relate).
 - **Relate actually runs here — this is not a prompt-only entry.**
   `./run.sh` executes the Relate CLI in process (`relate query --database
   demo.rl`), `ask.py` and `mutate_demo.sh` query and mutate the same
-  committed store, and CI (`demo-check`) rebuilds the store byte-for-byte
-  on every push. No LLM is in the demo's runtime path.
+  committed store, and CI (`demo-check`) reruns the rebuild and checks the
+  answers byte-for-byte on every push. No LLM is in the demo's runtime path.
 - **Demo video: 69 seconds** (within the 1–2 minute guideline) —
   [`demo.mp4`](demo.mp4), narrated, showing the verbatim output of
   `./run.sh`; direct MP4 for embedding:
@@ -133,8 +134,11 @@ Demo video: `demo.mp4` (69 s, narrated) — also linked from the Devpost entry.
   every answer here carries `exported_at_seq`.
 - **Constraints bite at write time.** Duplicate identities are rejected by
   Relate, not papered over at read time (`./mutate_demo.sh` proves it).
-- **Byte-for-byte rebuild.** The committed `world.cypher` regenerates the
-  identical store; CI (`demo-check`) runs exactly that on every push.
+- **Deterministic rebuild.** The committed `world.cypher` regenerates a
+  store whose query answers are byte-identical to `transcript.txt` — CI
+  (`demo-check`) runs exactly that on every push. The `.rl` file itself
+  embeds a per-build store id (180 bytes, three places) that varies between
+  builds; the graph content does not.
 
 ## Contest disclosures
 
@@ -172,8 +176,9 @@ graph; **Relate executes it**. There is no hidden coupling, no server to
 run, no signup.
 
 Judges need only this repository and [Relate](https://relatedb.ai):
-clone, `./run.sh`, and the queries in the transcript run against the
-committed `world.cypher` byte-for-byte.
+clone, `./run.sh`, and the queries answer exactly as recorded in
+`transcript.txt` (the rebuilt `.rl` embeds a per-build store id; the
+answers do not change).
 
 ## Honest limits
 
@@ -191,6 +196,7 @@ committed `world.cypher` byte-for-byte.
 ## Regeneration
 
 `world.cypher` and `transcript.txt` are recorded from the committed fixture
-and verified byte-for-byte against an expected transcript in the upstream
-repo's CI-style check. Editing them to make a check pass is how a demo rots;
+and verified against an expected transcript in the upstream repo's
+CI-style check (the answers match byte-for-byte; the `.rl` store id does
+not and need not). Editing them to make a check pass is how a demo rots;
 regeneration is a single deterministic command upstream.

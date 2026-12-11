@@ -121,7 +121,9 @@ record in physis-evidence.
 - AI use (paste into form): "Developed with AI coding assistants under the
   author's direction; all output verified by running it (transcript.txt).
   No LLM in the demo's runtime path."
-- Measured scale (spike, 2026-11-13): 77,590 observations → 74,607 nodes in
-  8.5 s → 15 MB `.rl`, ~300 ms queries. This demo world: 32 nodes, 18 edges,
-  0 scope drops, 15 per-label uniqueness constraints (verified enforced by
-  Relate v1.5.0 — a duplicate identity is rejected, not silently merged).
+- Recorded scale (spike, 2026-11-13, private session notes — not re-run for
+  this entry): 77,590 observations → 74,607 nodes in 8.5 s → 15 MB `.rl`,
+  ~300 ms queries. This demo world — the artifact judges run — is 32 nodes,
+  18 edges, 0 scope drops, 15 per-label uniqueness constraints (verified
+  enforced by Relate v1.5.0 — a duplicate identity is rejected, not
+  silently merged).

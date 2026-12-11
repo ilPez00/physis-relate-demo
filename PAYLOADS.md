@@ -13,5 +13,7 @@ measurement.
 The payload files themselves are not committed here: the committed
 `world.cypher` is the deterministic export of the world they helped
 establish, and re-fetching them is not required to run the demo. The
-upstream runner (`scripts/demo-relate-entry.sh`, private engine repo)
-verifies them by hash before replay.
+hashes above are recorded at capture time; the upstream harness that pins
+payloads by hash before replay is public —
+[`demos/world-demo.sh`](https://github.com/ilPez00/physis-engine/blob/main/demos/world-demo.sh)
+in [ilPez00/physis-engine](https://github.com/ilPez00/physis-engine).
