@@ -35,6 +35,13 @@ the graph can answer the question a plain tree import cannot:
   `./run.sh`; direct MP4 for embedding:
   <https://ilpez00.github.io/physis-relate-demo/demo.mp4>.
 
+- **The engine itself is public.**
+  [physis-engine](https://github.com/ilPez00/physis-engine) — Apache-2.0,
+  v1.11.0, the exact version that produced this store — carries
+  `physis export-relate`, the declare tests behind this fixture, and
+  [`demos/world-demo.sh`](https://github.com/ilPez00/physis-engine/blob/main/demos/world-demo.sh),
+  the live-feed harness from the rigor receipts.
+
 ## What connects to what
 
 A synthetic, deterministic demo world (committed fixture — no real business
@@ -131,10 +138,13 @@ Demo video: `demo.mp4` (69 s, narrated) — also linked from the Devpost entry.
 
 ## Contest disclosures
 
-- **Prior work:** builds on the author's pre-existing Physis engine
-  (private). All Relate work submitted here — the `export-relate` emitter,
-  the Relate query bridge, this demo fixture and repo — was created during
-  the contest period (from 2026-11-14). Only that work is entered for judging.
+- **Prior work:** builds on the author's pre-existing Physis engine,
+  published during the contest period at
+  [ilPez00/physis-engine](https://github.com/ilPez00/physis-engine)
+  (Apache-2.0, v1.11.0). All Relate work submitted here — the
+  `export-relate` emitter, the Relate query bridge, this demo fixture and
+  repo — was created during the contest period (from 2026-11-14). Only
+  that work is entered for judging.
 - **AI use:** developed with AI coding assistants under the author's
   direction; every command in this repo was run and verified by the author
   (see `transcript.txt`). No LLM is in the runtime path of the demo.
@@ -142,15 +152,19 @@ Demo video: `demo.mp4` (69 s, narrated) — also linked from the Devpost entry.
 
 ## Related
 
+- [physis-engine](https://github.com/ilPez00/physis-engine) — the engine
+  itself: observe → append-only log → fold with admission boundary →
+  `export-relate`. Public, Apache-2.0, v1.11.0.
 - [physis-evidence](https://github.com/ilPez00/physis-evidence) — the
   evidence log that never rewrites history: the append-only core these
   world exports come from (Rust, Apache-2.0, 172 tests).
 
 ## How the graph was made (and why that matters)
 
-The upstream engine (Physis — private repository) observes a file tree,
-replays pinned external payloads, and declares cross-domain facts through a
-single canonical surface. An admission boundary judges each declaration:
+The upstream engine — [Physis](https://github.com/ilPez00/physis-engine),
+public and Apache-2.0 (v1.11.0, the version that produced this store) —
+observes a file tree, replays pinned external payloads, and declares
+cross-domain facts through a single canonical surface. An admission boundary judges each declaration:
 measured lanes are admitted, unmeasured ones are refused **by name**. The
 resulting world — entities, typed relations, evidence windows — is exported
 by `physis export-relate` as deterministic Cypher 25. Physis writes the

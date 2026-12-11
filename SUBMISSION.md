@@ -105,14 +105,19 @@ record in physis-evidence.
 
 ## Honest notes for the submission form
 
-- The upstream engine (Physis) is private; the entry ships the exported
-  graph + loader, which is the artifact judges need. The pipeline that
-  produced `world.cypher` is deterministic and re-runnable from the
-  committed fixture (documented in the repo).
+- The upstream engine (Physis) is public —
+  [ilPez00/physis-engine](https://github.com/ilPez00/physis-engine),
+  Apache-2.0, v1.11.0, the exact version that produced this store. It
+  carries `physis export-relate`, the declare tests behind this fixture,
+  and `demos/world-demo.sh` (the live-feed harness). The entry ships the
+  exported graph + loader, which is the artifact judges need; the pipeline
+  that produced `world.cypher` is deterministic and re-runnable upstream.
 - Prior work (paste into form): "Builds on the author's pre-existing Physis
-  engine (private). All Relate work — export-relate emitter, Relate query
-  bridge (2026-11-14), demo fixture, entry repo (2026-12-06) — was created
-  during the contest period; only that work is submitted for judging."
+  engine, published during the contest period at
+  github.com/ilPez00/physis-engine (Apache-2.0, v1.11.0). All Relate work —
+  export-relate emitter, Relate query bridge (2026-11-14), demo fixture,
+  entry repo (2026-12-06) — was created during the contest period; only
+  that work is submitted for judging."
 - AI use (paste into form): "Developed with AI coding assistants under the
   author's direction; all output verified by running it (transcript.txt).
   No LLM in the demo's runtime path."

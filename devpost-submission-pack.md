@@ -3,6 +3,12 @@
 Generated 2026-12-07 from SUBMISSION.md @ 42994e0. The final submit click
 is the operator's; nothing here submits anything.
 
+Note 2026-12-11: the upstream engine is PUBLIC —
+https://github.com/ilPez00/physis-engine (Apache-2.0, v1.11.0, contains
+`export-relate`, the declare fixture tests, and `demos/world-demo.sh`).
+The prior-work paste below says "(private)" — that is stale; use the
+updated paste in SUBMISSION.md instead.
+
 ## Project name (300 chars max)
 Physis → Relate: the world model that cites its evidence
 
