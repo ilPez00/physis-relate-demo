@@ -54,9 +54,10 @@ output is verified by running it (transcript.txt). No LLM runs in the
 demo's runtime path.
 
 ## Prior-work field (paste)
-Builds on the author's pre-existing Physis engine (private). All Relate
-work — export-relate emitter, Relate query bridge (2026-11-14), demo
-fixture, entry repo, demo video (2026-12-06/07) — was created during
+Builds on the author's pre-existing Physis engine, published during the
+contest period at github.com/ilPez00/physis-engine (Apache-2.0, v1.11.0).
+All Relate work — export-relate emitter, Relate query bridge (2026-11-14),
+demo fixture, entry repo, demo video (2026-12-06/07) — was created during
 the contest period; only that work is submitted for judging.
 
 ## "Is your project open source?" field
