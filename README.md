@@ -15,6 +15,26 @@ the graph can answer the question a plain tree import cannot:
 > Full story — inspiration, what it does, how it was built, challenges,
 > accomplishments, what's next: [STORY.md](STORY.md)
 
+## For judges — the checklist
+
+- **Clone, run, see the graph — no questions asked.** The repo is public;
+  `./run.sh` installs Relate if missing, rebuilds the store from
+  `world.cypher`, and answers all three demo queries. No signup, no server,
+  no account.
+- **Relate mode: single file.** The persistent store is committed at the
+  repo root — [`demo.rl`](demo.rl) (73 KB) — and `world.cypher` is the
+  source script that rebuilds it byte-for-byte. Why this mode fits:
+  [How it uses Relate](#how-it-uses-relate).
+- **Relate actually runs here — this is not a prompt-only entry.**
+  `./run.sh` executes the Relate CLI in process (`relate query --database
+  demo.rl`), `ask.py` and `mutate_demo.sh` query and mutate the same
+  committed store, and CI (`demo-check`) rebuilds the store byte-for-byte
+  on every push. No LLM is in the demo's runtime path.
+- **Demo video: 69 seconds** (within the 1–2 minute guideline) —
+  [`demo.mp4`](demo.mp4), narrated, showing the verbatim output of
+  `./run.sh`; direct MP4 for embedding:
+  <https://ilpez00.github.io/physis-relate-demo/demo.mp4>.
+
 ## What connects to what
 
 A synthetic, deterministic demo world (committed fixture — no real business
