@@ -9,6 +9,11 @@ https://github.com/ilPez00/physis-engine (Apache-2.0, v1.11.0, contains
 The prior-work paste below says "(private)" — that is stale; use the
 updated paste in SUBMISSION.md instead.
 
+Note 2026-12-11 (2): SUBMISSION's scale bullet now leads with the
+judge-runnable `code-world.rl` (22,378 nodes / 160,705 edges — the public
+engine observing its own source). If you copied the About paste before
+this, regenerate it from SUBMISSION.md.
+
 ## Project name (300 chars max)
 Physis → Relate: the world model that cites its evidence
 

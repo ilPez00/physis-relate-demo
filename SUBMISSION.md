@@ -121,9 +121,11 @@ record in physis-evidence.
 - AI use (paste into form): "Developed with AI coding assistants under the
   author's direction; all output verified by running it (transcript.txt).
   No LLM in the demo's runtime path."
-- Recorded scale (spike, 2026-11-13, private session notes — not re-run for
-  this entry): 77,590 observations → 74,607 nodes in 8.5 s → 15 MB `.rl`,
-  ~300 ms queries. This demo world — the artifact judges run — is 32 nodes,
+- Judge-runnable scale (this entry): `code-world.rl` — the public engine
+  observing its own source: 917 files → 22,378 nodes, 160,705 relations,
+  0 scope drops; queries ~1 s on a weak 4-core box. Earlier recorded spike
+  (2026-11-13, private session notes — not re-run): 77,590 observations →
+  74,607 nodes in 8.5 s. This demo world — the artifact judges run — is 32 nodes,
   18 edges, 0 scope drops, 15 per-label uniqueness constraints (verified
   enforced by Relate v1.5.0 — a duplicate identity is rejected, not
   silently merged).

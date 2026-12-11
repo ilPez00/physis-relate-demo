@@ -35,6 +35,9 @@ the graph can answer the question a plain tree import cannot:
   [`demo.mp4`](demo.mp4), narrated, showing the verbatim output of
   `./run.sh`; direct MP4 for embedding:
   <https://ilpez00.github.io/physis-relate-demo/demo.mp4>.
+- **Scale, for real:** [`code-world.rl`](code-world.rl) — the engine's
+  world model of its own source: 22,378 nodes, 160,705 relations, the
+  same provenance on every edge, regenerable from the public engine.
 
 - **The engine itself is public.**
   [physis-engine](https://github.com/ilPez00/physis-engine) — Apache-2.0,
@@ -95,6 +98,42 @@ provenance.
 
 Measured here (2026-12-07, Relate v1.5.0): individual demo queries answer
 in ~1–2 ms (`relate --timings`).
+
+## A second world: the engine observing itself
+
+`demo.rl` is the synthetic fixture. This one is real:
+
+- [`code-world.rl`](code-world.rl) (11 MB, built with Relate v1.5.0) is the
+  world model of [physis-engine](https://github.com/ilPez00/physis-engine)
+  itself, at commit `996bdc8`: 917 files observed → **22,378 nodes,
+  160,705 relations, 0 scope drops** — `MAY_CALL` 107,645 · `CALLS` 24,845 ·
+  `DEFINES` 15,105 · `IMPORTS` 5,285 · `DERIVED_FROM` 4,301 ·
+  `DEPENDS_ON` 480.
+- Same provenance discipline, on the tool's own code — the export module
+  that produced this store describes itself:
+
+```sh
+relate query --database code-world.rl -c \
+  "MATCH (f:FILE)-[d:DEFINES]->(s:SYMBOL) WHERE s.name CONTAINS 'export_relate'
+   RETURN f.name, s.name, d.provenance LIMIT 3"
+# → file:apps/physis-cli/src/export_relate.rs, symbol:…::ExportOpts,
+#   provenance [186094]
+```
+
+- Regenerate it from the public engine (v1.11.0, Apache-2.0):
+
+```sh
+git clone https://github.com/ilPez00/physis-engine && cd physis-engine
+cargo build --release -p physis-cli
+./target/release/physis observe . --exclude vendor --exclude .git
+./target/release/physis export-relate --out code-world.cypher
+relate query --database code-world.rl < code-world.cypher
+```
+
+  The script is deterministic for the same tree and commit (world revision
+  `d2a70c50cc3d1356`); the `.rl` embeds a per-build store id, as with the
+  demo. Load takes ~2 min on a weak 4-core box; queries answer in ~1 s
+  there.
 
 ## Ask it like an agent
 
